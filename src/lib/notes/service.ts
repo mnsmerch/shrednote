@@ -1,7 +1,7 @@
 /**
  * Note lifecycle: create, describe, consume, clean up.
  * =============================================================================
- * The single most important property of ShredNote lives in this file:
+ * The single most important property of ShredOnce lives in this file:
  *
  *   A note is delivered AT MOST ONCE, even if a thousand requests for it
  *   arrive in the same millisecond.

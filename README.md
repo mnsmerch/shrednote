@@ -1,15 +1,15 @@
-# ShredNote
+# ShredOnce
 
 Send private messages, passwords and sensitive information with a link that
 disappears after it is opened.
 
-ShredNote encrypts notes **in the browser**. The server stores ciphertext it
+ShredOnce encrypts notes **in the browser**. The server stores ciphertext it
 cannot read, and the decryption key travels in the URL fragment — the part
 after `#`, which browsers never transmit. Reading a note destroys it in the
 same database statement that hands it over.
 
 ```
-https://shrednote.com/n/Yb3kQ1r8hTn2wVxA0cLmZq#1.pV7s2Nn4kX0aQdR9tLcE8yUmB6gJfH3wZ1oS5iT2rKq
+https://shredonce.com/n/Yb3kQ1r8hTn2wVxA0cLmZq#1.pV7s2Nn4kX0aQdR9tLcE8yUmB6gJfH3wZ1oS5iT2rKq
                        └──────── note id ────┘ └──────── key, never sent ─────────────────┘
 ```
 
@@ -59,8 +59,8 @@ A wrong password must not destroy the note, so the server has to check it
 *before* consuming anything. The browser derives two independent HKDF branches
 from the same material:
 
-- `shrednote:wrap:v1` → the key that decrypts the note. Stays on the device.
-- `shrednote:auth:v1` → a proof of knowledge. Sent to the server, which stores
+- `shredonce:wrap:v1` → the key that decrypts the note. Stays on the device.
+- `shredonce:auth:v1` → a proof of knowledge. Sent to the server, which stores
   only its SHA-256.
 
 Because the proof is derived from the link secret **and** the password, a
@@ -113,7 +113,7 @@ note and asserts that exactly one succeeds.
 - **Clickjacking** — `frame-ancestors 'none'` and `X-Frame-Options: DENY`.
 - **Caching** — note pages and API responses are `no-store` and `noindex`.
 
-### What ShredNote does not claim
+### What ShredOnce does not claim
 
 It is not "100% secure" or "unhackable". It cannot protect a secret from
 someone who obtains the link first, from a compromised device on either end,
@@ -151,8 +151,8 @@ That is the complete list.
 Requirements: Node 20.19+ and PostgreSQL 14+.
 
 ```bash
-git clone <repository-url> shrednote
-cd shrednote
+git clone <repository-url> shredonce
+cd shredonce
 npm install
 
 cp .env.example .env.local
@@ -208,9 +208,9 @@ properties worth testing only exist in that combination. Point them somewhere
 disposable:
 
 ```bash
-createdb shrednote_test
-DATABASE_URL=postgresql://localhost:5432/shrednote_test \
-DIRECT_DATABASE_URL=postgresql://localhost:5432/shrednote_test \
+createdb shredonce_test
+DATABASE_URL=postgresql://localhost:5432/shredonce_test \
+DIRECT_DATABASE_URL=postgresql://localhost:5432/shredonce_test \
   npx prisma migrate deploy
 npm test
 ```

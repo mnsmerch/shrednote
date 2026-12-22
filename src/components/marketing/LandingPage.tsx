@@ -44,7 +44,7 @@ export function LandingPage({ slug }: { slug: string }) {
             {
               '@type': 'BreadcrumbList',
               itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'ShredNote', item: siteUrl },
+                { '@type': 'ListItem', position: 1, name: 'ShredOnce', item: siteUrl },
                 {
                   '@type': 'ListItem',
                   position: 2,
@@ -77,7 +77,7 @@ export function LandingPage({ slug }: { slug: string }) {
         </div>
 
         {/* The tool itself, usable without leaving the page. */}
-        <section className="mt-10" aria-label="Create a ShredNote">
+        <section className="mt-10" aria-label="Create a secure note">
           <Composer />
         </section>
 

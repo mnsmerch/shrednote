@@ -6,7 +6,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Privacy',
   description:
-    'What ShredNote stores, what it cannot store, how long encrypted notes are kept, and the minimal logs we retain for abuse prevention. No accounts, no advertising trackers.',
+    'What ShredOnce stores, what it cannot store, how long encrypted notes are kept, and the minimal logs we retain for abuse prevention. No accounts, no advertising trackers.',
   alternates: { canonical: '/privacy' },
 };
 
@@ -35,7 +35,7 @@ export default function PrivacyPage() {
 
       <h2>No account is required</h2>
       <p>
-        ShredNote works without registration. We do not ask for your name, email address or phone
+        ShredOnce works without registration. We do not ask for your name, email address or phone
         number, and there is no profile associated with the notes you create. Two notes created from
         the same browser are not linked to each other in our database.
       </p>
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
       <h2>What we do not store</h2>
       <ul>
         <li>
-          <strong>Plaintext note contents.</strong> ShredNote does not intentionally store the
+          <strong>Plaintext note contents.</strong> ShredOnce does not intentionally store the
           readable text of any note. Encryption happens in your browser before anything is
           transmitted.
         </li>
@@ -146,7 +146,7 @@ export default function PrivacyPage() {
 
       <h2>Analytics and trackers</h2>
       <p>
-        There is no advertising tracking on ShredNote, and no third-party scripts of any kind. Note
+        There is no advertising tracking on ShredOnce, and no third-party scripts of any kind. Note
         creation pages and note reading pages carry no analytics whatsoever. If we ever add
         analytics to informational pages, it will be a privacy-friendly, cookie-free option that
         does not profile visitors, and this page will say so before it ships.
@@ -154,7 +154,7 @@ export default function PrivacyPage() {
 
       <h2>Cookies</h2>
       <p>
-        The public product sets no cookies. The only cookie ShredNote can set is the session cookie
+        The public product sets no cookies. The only cookie ShredOnce can set is the session cookie
         for the site owner&rsquo;s admin dashboard, which is strictly necessary and never set for
         ordinary visitors.
       </p>
@@ -168,7 +168,7 @@ export default function PrivacyPage() {
 
       <h2>Honest limitations</h2>
       <p>
-        ShredNote is not &ldquo;100% secure&rdquo; and no service that says so is telling you the
+        ShredOnce is not &ldquo;100% secure&rdquo; and no service that says so is telling you the
         truth. Specifically:
       </p>
       <ul>
@@ -189,7 +189,7 @@ export default function PrivacyPage() {
 
       <h2>Children</h2>
       <p>
-        ShredNote is not directed at children and we do not knowingly collect information from
+        ShredOnce is not directed at children and we do not knowingly collect information from
         anyone. Since the service collects no personal data at all, there is nothing to remove.
       </p>
 

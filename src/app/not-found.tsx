@@ -15,12 +15,12 @@ export default function NotFound() {
         We could not find that page.
       </h1>
       <p className="mx-auto mt-4 max-w-[42ch] text-[1.0625rem] leading-relaxed text-muted">
-        If you were following a ShredNote link, check that you copied the whole thing — including
+        If you were following a ShredOnce link, check that you copied the whole thing — including
         everything after the <code className="font-mono">#</code> symbol.
       </p>
       <div className="mt-8">
         <ButtonLink href="/" size="lg">
-          Go to ShredNote
+          Go to ShredOnce
         </ButtonLink>
       </div>
     </div>

@@ -40,9 +40,9 @@ async function createNote(
     await page.getByRole('button', { name: 'More options' }).click();
     await configure(page);
   }
-  await page.getByRole('button', { name: 'Create ShredNote' }).click();
-  await expect(page.getByRole('heading', { name: 'Your ShredNote is ready.' })).toBeVisible();
-  return page.locator('#shrednote-link').inputValue();
+  await page.getByRole('button', { name: 'Create secure note' }).click();
+  await expect(page.getByRole('heading', { name: 'Your note is ready.' })).toBeVisible();
+  return page.locator('#shredonce-link').inputValue();
 }
 
 test('a note can be created, read once, and is gone afterwards', async ({ page, context }) => {
@@ -64,7 +64,7 @@ test('a note can be created, read once, and is gone afterwards', async ({ page, 
   const recipientTraffic = recordTraffic(recipient);
   await recipient.goto(link);
 
-  await expect(recipient.getByRole('heading', { name: /You.{0,3}ve received a ShredNote/ })).toBeVisible();
+  await expect(recipient.getByRole('heading', { name: /You.{0,3}ve received a secure note/ })).toBeVisible();
   await expect(recipient.locator('pre')).toHaveCount(0);
 
   await recipient.getByRole('button', { name: 'Reveal & Shred' }).click();
@@ -79,13 +79,13 @@ test('a note can be created, read once, and is gone afterwards', async ({ page, 
   // Any later visit, in any browser, sees the same thing.
   const second = await context.newPage();
   await second.goto(link);
-  await expect(second.getByRole('heading', { name: 'This ShredNote is gone.' })).toBeVisible();
-  await expect(second.getByRole('link', { name: 'Create a ShredNote' })).toBeVisible();
+  await expect(second.getByRole('heading', { name: 'This note is gone.' })).toBeVisible();
+  await expect(second.getByRole('link', { name: 'Create a secure note' })).toBeVisible();
 });
 
 test('a never-created note id is indistinguishable from a consumed one', async ({ page }) => {
   await page.goto('/n/AAAAAAAAAAAAAAAAAAAAAA#1.' + 'B'.repeat(43));
-  await expect(page.getByRole('heading', { name: 'This ShredNote is gone.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'This note is gone.' })).toBeVisible();
 });
 
 test('a link without its fragment reports a broken link and consumes nothing', async ({
@@ -145,7 +145,7 @@ test('an over-length message is refused before anything is encrypted', async ({ 
   await page.getByPlaceholder('Type your private message here...').fill('y'.repeat(25_001));
 
   await expect(page.getByText('1 characters over the limit')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Create ShredNote' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Create secure note' })).toBeDisabled();
 });
 
 test('unicode and emoji survive the round trip', async ({ page, context }) => {

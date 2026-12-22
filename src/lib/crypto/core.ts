@@ -1,11 +1,11 @@
 /**
- * ShredNote end-to-end encryption.
+ * ShredOnce end-to-end encryption.
  * =============================================================================
  * THIS FILE IS THE SECURITY CORE OF THE PRODUCT. Read the model before editing.
  *
  * Threat model
  * ------------
- * We assume the ShredNote server is honest-but-curious and may be compromised.
+ * We assume the ShredOnce server is honest-but-curious and may be compromised.
  * A full database dump must not reveal a single note. That holds because the
  * only material capable of decrypting a note - the link secret - lives in the
  * URL fragment, and browsers never send fragments to servers.
@@ -17,8 +17,8 @@
  *   M   PBKDF2-SHA256(P, salt, iterations, 32 bytes)   (empty when no password)
  *   IKM S || M
  *
- *   wrappingKey = HKDF-SHA256(IKM, salt, "shrednote:wrap:v1")  -> AES-256-GCM
- *   authToken   = HKDF-SHA256(IKM, salt, "shrednote:auth:v1")  -> 32 bytes
+ *   wrappingKey = HKDF-SHA256(IKM, salt, "shredonce:wrap:v1")  -> AES-256-GCM
+ *   authToken   = HKDF-SHA256(IKM, salt, "shredonce:auth:v1")  -> 32 bytes
  *
  *   contentKey  = 32 random bytes (AES-256-GCM), wrapped under `wrappingKey`
  *   ciphertext  = AES-256-GCM(contentKey, iv, plaintext)
@@ -68,8 +68,8 @@ const AUTH_TOKEN_BYTES = 32;
  */
 export const PBKDF2_ITERATIONS = 600_000;
 
-const HKDF_INFO_WRAP = 'shrednote:wrap:v1';
-const HKDF_INFO_AUTH = 'shrednote:auth:v1';
+const HKDF_INFO_WRAP = 'shredonce:wrap:v1';
+const HKDF_INFO_AUTH = 'shredonce:auth:v1';
 
 /** The encrypted payload the browser hands to the server. Contains no key. */
 export interface EncryptedPayload {
@@ -92,7 +92,7 @@ export interface EncryptResult {
 
 export class CryptoUnsupportedError extends Error {
   constructor() {
-    super('This browser does not support the Web Crypto APIs ShredNote requires.');
+    super('This browser does not support the Web Crypto APIs ShredOnce requires.');
     this.name = 'CryptoUnsupportedError';
   }
 }
@@ -221,7 +221,7 @@ export function decodeFragment(fragment: string): { version: number; linkSecret:
     throw new DecryptionError('This link is missing its decryption key.');
   }
   if (version > CRYPTO_VERSION) {
-    throw new DecryptionError('This link was created by a newer version of ShredNote.');
+    throw new DecryptionError('This link was created by a newer version of ShredOnce.');
   }
   const linkSecret = base64UrlToBytes(raw.slice(separator + 1));
   if (linkSecret.length !== LINK_SECRET_BYTES) {

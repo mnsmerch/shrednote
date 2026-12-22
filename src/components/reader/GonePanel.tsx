@@ -8,7 +8,7 @@ import { ButtonLink } from '@/components/ui/Button';
  * oracle for probing note ids.
  */
 export function GonePanel({
-  title = 'This ShredNote is gone.',
+  title = 'This note is gone.',
   detail = 'It may have already been opened or expired.',
 }: {
   title?: string;
@@ -42,7 +42,7 @@ export function GonePanel({
 
       <div className="mt-8">
         <ButtonLink href="/" size="lg">
-          Create a ShredNote
+          Create a secure note
         </ButtonLink>
       </div>
 

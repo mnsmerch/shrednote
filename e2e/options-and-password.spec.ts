@@ -8,9 +8,9 @@ async function openComposerOptions(page: Page) {
 }
 
 async function submitAndGetLink(page: Page): Promise<string> {
-  await page.getByRole('button', { name: 'Create ShredNote' }).click();
-  await expect(page.getByRole('heading', { name: 'Your ShredNote is ready.' })).toBeVisible();
-  return page.locator('#shrednote-link').inputValue();
+  await page.getByRole('button', { name: 'Create secure note' }).click();
+  await expect(page.getByRole('heading', { name: 'Your note is ready.' })).toBeVisible();
+  return page.locator('#shredonce-link').inputValue();
 }
 
 test('a password is required to open the note, and a wrong one does not destroy it', async ({
@@ -44,7 +44,7 @@ test('a password is required to open the note, and a wrong one does not destroy 
   // And it is now gone for everyone.
   const second = await context.newPage();
   await second.goto(link);
-  await expect(second.getByRole('heading', { name: 'This ShredNote is gone.' })).toBeVisible();
+  await expect(second.getByRole('heading', { name: 'This note is gone.' })).toBeVisible();
 });
 
 test('the password is never transmitted, only a derived proof', async ({ page, context }) => {
@@ -77,10 +77,10 @@ test('a password shorter than the minimum blocks submission', async ({ page }) =
   await page.getByLabel('Password (optional)').fill('short');
 
   await expect(page.getByText(/use at least 8 characters for the password/i)).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Create ShredNote' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Create secure note' })).toBeDisabled();
 
   await page.getByLabel('Password (optional)').fill('long-enough-password');
-  await expect(page.getByRole('button', { name: 'Create ShredNote' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Create secure note' })).toBeEnabled();
 });
 
 test('turning off confirmation reveals the note immediately', async ({ page, context }) => {

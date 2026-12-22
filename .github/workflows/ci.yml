@@ -14,7 +14,7 @@ jobs:
         image: postgres:16
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: shrednote_test
+          POSTGRES_DB: shredonce_test
         ports: ['5432:5432']
         options: >-
           --health-cmd pg_isready
@@ -23,8 +23,8 @@ jobs:
           --health-retries 5
 
     env:
-      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/shrednote_test
-      DIRECT_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/shrednote_test
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/shredonce_test
+      DIRECT_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/shredonce_test
       NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3210
       SERVER_SECRET: ci-server-secret-value-that-is-long-enough-000000
       CRON_SECRET: ci-cron-secret

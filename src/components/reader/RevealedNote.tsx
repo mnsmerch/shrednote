@@ -51,7 +51,7 @@ export function RevealedNote({ message, label }: { message: string; label: strin
         </div>
 
         <div className="p-5 sm:p-6">
-          <h1 className="sr-only">Your ShredNote message</h1>
+          <h1 className="sr-only">Your secure note</h1>
           {/* `whitespace-pre-wrap` keeps the sender's formatting; the content
               is plain text, never interpreted as markup. */}
           <div className="max-h-[60vh] overflow-auto rounded-xl bg-surface-inset p-4 sm:p-5">
@@ -70,7 +70,7 @@ export function RevealedNote({ message, label }: { message: string; label: strin
               onCopied={setCopied}
             />
             <ButtonLink href="/" variant="secondary" size="lg" fullWidth>
-              Create a ShredNote
+              Create a secure note
             </ButtonLink>
           </div>
 
@@ -85,7 +85,7 @@ export function RevealedNote({ message, label }: { message: string; label: strin
       <div className="mt-4 rounded-xl bg-warning-soft px-5 py-4">
         <p className="text-[0.875rem] leading-relaxed text-warning">
           <strong className="font-semibold">This page is the only copy.</strong> The note has been
-          deleted from ShredNote and neither you nor the sender can open the link again. Save
+          deleted from ShredOnce and neither you nor the sender can open the link again. Save
           anything you need before you leave.
         </p>
       </div>

@@ -6,7 +6,7 @@ import { ButtonLink } from '@/components/ui/Button';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Why ShredNote exists, what it deliberately does not do, and the principles behind a free tool for sending a secret exactly once.',
+    'Why ShredOnce exists, what it deliberately does not do, and the principles behind a free tool for sending a secret exactly once.',
   alternates: { canonical: '/about' },
 };
 
@@ -15,7 +15,7 @@ export default function AboutPage() {
     <PageShell
       eyebrow="About"
       title="A small tool that does one thing."
-      lead="ShredNote exists because sharing a secret usually means leaving a permanent copy of it somewhere it does not belong."
+      lead="ShredOnce exists because sharing a secret usually means leaving a permanent copy of it somewhere it does not belong."
     >
       <p>
         Passwords get pasted into chat threads. API keys end up in email, which is archived, indexed
@@ -23,7 +23,7 @@ export default function AboutPage() {
         years later. Every one of those is a copy of a secret with no expiry date on it.
       </p>
       <p>
-        ShredNote gives you one link that works exactly once and then stops existing. That is the
+        ShredOnce gives you one link that works exactly once and then stops existing. That is the
         whole product.
       </p>
 
@@ -52,7 +52,7 @@ export default function AboutPage() {
 
       <h3>Say what is true</h3>
       <p>
-        We do not claim to be unhackable, military-grade or 100% secure. ShredNote reduces how long
+        We do not claim to be unhackable, military-grade or 100% secure. ShredOnce reduces how long
         a secret is exposed and removes the permanent copy. It cannot protect a secret from a
         compromised device, from someone who intercepts the link, or from a recipient who takes a
         screenshot. Our{' '}
@@ -60,11 +60,11 @@ export default function AboutPage() {
         limits plainly rather than burying them.
       </p>
 
-      <h2>What ShredNote is not</h2>
+      <h2>What ShredOnce is not</h2>
       <ul>
         <li>
           <strong>Not a password manager.</strong> For credentials you use repeatedly, use a
-          dedicated manager. ShredNote is for handing a secret over, once.
+          dedicated manager. ShredOnce is for handing a secret over, once.
         </li>
         <li>
           <strong>Not anonymous messaging.</strong> It hides the content of a note, not the fact
@@ -80,7 +80,7 @@ export default function AboutPage() {
       <h2>What might come later</h2>
       <p>
         The free product is intended to stay as it is: complete, unlimited enough for normal use,
-        and free. If ShredNote ever grows a paid tier, it would be for teams that need things
+        and free. If ShredOnce ever grows a paid tier, it would be for teams that need things
         individuals do not — longer expiry windows, file attachments, custom domains, shared audit
         metadata, an API. None of that would change the encryption model, and none of it would put
         the basic tool behind a sign-up form.
@@ -88,7 +88,7 @@ export default function AboutPage() {
 
       <div className="mt-12">
         <ButtonLink href="/" size="lg">
-          Create a ShredNote
+          Create a secure note
         </ButtonLink>
       </div>
     </PageShell>

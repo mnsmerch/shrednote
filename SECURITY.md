@@ -13,7 +13,7 @@ instance is always welcome.
 
 ## What we claim, and what we do not
 
-ShredNote is **not** "100% secure" or "unhackable", and no honest service makes
+ShredOnce is **not** "100% secure" or "unhackable", and no honest service makes
 that claim. What it does is remove the permanent copy of a secret and shorten
 the window in which it is readable.
 

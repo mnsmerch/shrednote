@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: content.metaDescription,
   alternates: { canonical: '/burn-after-reading-message' },
   openGraph: {
-    title: `${content.title} | ShredNote`,
+    title: `${content.title} | ShredOnce`,
     description: content.metaDescription,
     url: '/burn-after-reading-message',
     type: 'article',

@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'ShredNote',
-    short_name: 'ShredNote',
+    name: 'ShredOnce',
+    short_name: 'ShredOnce',
     description:
       'Send private messages and passwords with encrypted links that disappear after they are opened.',
     start_url: '/',

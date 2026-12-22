@@ -90,7 +90,7 @@ export function isSameOrigin(request: Request): boolean {
 
 export function requireSameOrigin(request: Request): Response | null {
   if (isSameOrigin(request)) return null;
-  return apiError('forbidden', 403, 'This request did not come from ShredNote.');
+  return apiError('forbidden', 403, 'This request did not come from ShredOnce.');
 }
 
 /**

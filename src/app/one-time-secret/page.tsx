@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: content.metaDescription,
   alternates: { canonical: '/one-time-secret' },
   openGraph: {
-    title: `${content.title} | ShredNote`,
+    title: `${content.title} | ShredOnce`,
     description: content.metaDescription,
     url: '/one-time-secret',
     type: 'article',

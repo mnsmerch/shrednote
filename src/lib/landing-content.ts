@@ -69,14 +69,14 @@ export const LANDING_PAGES: Record<string, LandingContent> = {
       {
         heading: 'Why a one-time link helps',
         body: [
-          'ShredNote encrypts the password in your browser with AES-256-GCM and stores only the ciphertext. The decryption key travels in the part of the link after the # symbol, which browsers never send to a server — so we hold an encrypted blob we cannot read.',
+          'ShredOnce encrypts the password in your browser with AES-256-GCM and stores only the ciphertext. The decryption key travels in the part of the link after the # symbol, which browsers never send to a server — so we hold an encrypted blob we cannot read.',
           'When your recipient opens the link, the note is claimed and erased in a single database operation. Your chat thread is left holding a link that no longer does anything.',
         ],
       },
       {
         heading: 'Use a password manager for anything ongoing',
         body: [
-          'This is a delivery mechanism, not storage. If a credential is going to be used repeatedly, it belongs in a shared vault in 1Password, Bitwarden, Keeper or your browser’s built-in manager, where it can be rotated and revoked. ShredNote is for the hand-off.',
+          'This is a delivery mechanism, not storage. If a credential is going to be used repeatedly, it belongs in a shared vault in 1Password, Bitwarden, Keeper or your browser’s built-in manager, where it can be rotated and revoked. ShredOnce is for the hand-off.',
         ],
       },
     ],
@@ -117,7 +117,7 @@ export const LANDING_PAGES: Record<string, LandingContent> = {
         heading: 'What "destroyed" has to mean to be worth anything',
         body: [
           'Hiding a note from the interface is not destruction. For the claim to hold, the stored data has to be erased, and the erase has to be atomic — part of the same operation that delivers the note, not a cleanup job that runs later and might not run at all.',
-          'ShredNote claims and blanks a note in one database statement. Two people clicking the same link at the same moment cannot both receive it: the database serialises the update, the first request wins, and the second sees a note that is already consumed.',
+          'ShredOnce claims and blanks a note in one database statement. Two people clicking the same link at the same moment cannot both receive it: the database serialises the update, the first request wins, and the second sees a note that is already consumed.',
         ],
       },
       {
@@ -194,7 +194,7 @@ export const LANDING_PAGES: Record<string, LandingContent> = {
           'What is logged? A privacy policy that does not mention logs has not thought about them.',
         ],
         body: [
-          'ShredNote answers those as follows: encryption happens in your browser; the key is in the URL fragment, which is never transmitted; consumption is a single atomic database statement; and our logging layer only accepts a fixed list of non-identifying fields, so a note body cannot be logged even by mistake.',
+          'ShredOnce answers those as follows: encryption happens in your browser; the key is in the URL fragment, which is never transmitted; consumption is a single atomic database statement; and our logging layer only accepts a fixed list of non-identifying fields, so a note body cannot be logged even by mistake.',
         ],
       },
       {
@@ -208,7 +208,7 @@ export const LANDING_PAGES: Record<string, LandingContent> = {
       {
         question: 'How is this different from an expiring link?',
         answer:
-          'An expiring link limits time; a one-time link limits use. ShredNote does both: the note is destroyed when it is read, and also when it expires if it is never opened.',
+          'An expiring link limits time; a one-time link limits use. ShredOnce does both: the note is destroyed when it is read, and also when it expires if it is never opened.',
       },
       {
         question: 'Do I need an account?',
@@ -239,7 +239,7 @@ export const LANDING_PAGES: Record<string, LandingContent> = {
       {
         heading: 'What gets burned',
         body: [
-          'With ShredNote, what is stored is ciphertext: an AES-256-GCM encrypted block your browser produced before anything was sent. When the recipient opens the note, that ciphertext is returned and erased in the same database statement. What burns is the only copy that existed on our side, and it was never readable by us.',
+          'With ShredOnce, what is stored is ciphertext: an AES-256-GCM encrypted block your browser produced before anything was sent. When the recipient opens the note, that ciphertext is returned and erased in the same database statement. What burns is the only copy that existed on our side, and it was never readable by us.',
           'That ordering matters. A service that deletes the message after returning it leaves a window; a service that deletes it in the same operation does not.',
         ],
       },
@@ -257,7 +257,7 @@ export const LANDING_PAGES: Record<string, LandingContent> = {
       {
         heading: 'Turn on confirmation before revealing',
         body: [
-          'ShredNote shows a warning screen before revealing by default, so that a link preview, an over-eager click or a mail scanner does not consume the note. The recipient has to choose "Reveal & Shred". You can turn it off under More options if you want the message to open immediately.',
+          'ShredOnce shows a warning screen before revealing by default, so that a link preview, an over-eager click or a mail scanner does not consume the note. The recipient has to choose "Reveal & Shred". You can turn it off under More options if you want the message to open immediately.',
         ],
       },
     ],
@@ -354,7 +354,7 @@ export const LANDING_PAGES: Record<string, LandingContent> = {
         heading: 'Policy privacy versus structural privacy',
         body: [
           'Policy privacy means the operator can read your note but says it will not. It depends on their good behaviour, their security, their staff and whoever can legally compel them.',
-          'Structural privacy means the operator cannot read it. ShredNote encrypts in your browser and keeps the key in the URL fragment, which browsers never transmit. If we were compelled to hand over everything we hold about a note, we could produce ciphertext and timestamps. Nothing else exists.',
+          'Structural privacy means the operator cannot read it. ShredOnce encrypts in your browser and keeps the key in the URL fragment, which browsers never transmit. If we were compelled to hand over everything we hold about a note, we could produce ciphertext and timestamps. Nothing else exists.',
         ],
       },
       {
@@ -374,7 +374,7 @@ export const LANDING_PAGES: Record<string, LandingContent> = {
     ],
     faqs: [
       {
-        question: 'Can ShredNote staff read my note?',
+        question: 'Can ShredOnce staff read my note?',
         answer:
           'No. The note is encrypted before it leaves your browser and the key never reaches us. We hold an encrypted block and no means of decrypting it.',
       },
@@ -396,12 +396,12 @@ export const LANDING_PAGES: Record<string, LandingContent> = {
     slug: 'encrypted-note',
     title: 'Encrypted Notes in Your Browser',
     metaDescription:
-      'How ShredNote encrypts notes with AES-256-GCM using the Web Crypto API, where the key lives, and why that means the server cannot read your note.',
+      'How ShredOnce encrypts notes with AES-256-GCM using the Web Crypto API, where the key lives, and why that means the server cannot read your note.',
     eyebrow: 'Technical',
     h1: 'Encrypted notes, in your browser',
     lead: 'If you want to check our claims rather than take them on trust, this is the page that describes what actually happens.',
     intro: [
-      'ShredNote uses only primitives your browser already ships. There is no bespoke cryptography, no custom cipher and no third-party crypto library downloaded at runtime.',
+      'ShredOnce uses only primitives your browser already ships. There is no bespoke cryptography, no custom cipher and no third-party crypto library downloaded at runtime.',
     ],
     sections: [
       {
@@ -437,7 +437,7 @@ export const LANDING_PAGES: Record<string, LandingContent> = {
     ],
     faqs: [
       {
-        question: 'Which encryption algorithm does ShredNote use?',
+        question: 'Which encryption algorithm does ShredOnce use?',
         answer:
           'AES-256 in GCM mode, via the browser’s Web Crypto API, with keys from the platform CSPRNG. Key derivation uses HKDF-SHA256, and PBKDF2-HMAC-SHA256 at 600,000 iterations when a password is set.',
       },
@@ -449,7 +449,7 @@ export const LANDING_PAGES: Record<string, LandingContent> = {
       {
         question: 'What if my browser does not support Web Crypto?',
         answer:
-          'ShredNote tells you plainly instead of silently falling back to something weaker. In practice this only affects very old browsers, or a page served over plain HTTP instead of HTTPS.',
+          'ShredOnce tells you plainly instead of silently falling back to something weaker. In practice this only affects very old browsers, or a page served over plain HTTP instead of HTTPS.',
       },
     ],
     related: ['private-note', 'share-api-keys-securely', 'secure-message-link'],
@@ -470,7 +470,7 @@ export const LANDING_PAGES: Record<string, LandingContent> = {
       {
         heading: 'Anatomy of the link',
         body: [
-          'A ShredNote link has two parts. Before the #, a random 22-character identifier that tells our server which encrypted blob to fetch. After the #, the decryption key, which never leaves your device.',
+          'A ShredOnce link has two parts. Before the #, a random 22-character identifier that tells our server which encrypted blob to fetch. After the #, the decryption key, which never leaves your device.',
           'The identifier carries 128 bits of entropy, which is why guessing note ids is not a practical attack, and why our read endpoints are rate limited anyway.',
         ],
       },
@@ -532,7 +532,7 @@ export const LANDING_PAGES: Record<string, LandingContent> = {
       {
         heading: 'What the second person sees',
         body: [
-          'The same page as anyone visiting an expired or non-existent link: "This ShredNote is gone." We do not distinguish between read, expired and never existed, because doing so would let someone probe which note identifiers are real.',
+          'The same page as anyone visiting an expired or non-existent link: "This note is gone." We do not distinguish between read, expired and never existed, because doing so would let someone probe which note identifiers are real.',
         ],
       },
       {
