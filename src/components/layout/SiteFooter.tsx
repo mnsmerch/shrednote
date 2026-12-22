@@ -41,7 +41,7 @@ export function SiteFooter() {
               <span className="text-accent">
                 <ShredMark className="h-6 w-6" />
               </span>
-              <span className="font-semibold tracking-[-0.02em]">ShredNote</span>
+              <span className="font-semibold tracking-[-0.02em]">ShredOnce</span>
             </div>
             <p className="mt-3 max-w-[24ch] text-sm leading-relaxed text-muted">
               Encrypted in your browser. Opened once. Gone.
@@ -70,9 +70,9 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-7 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} ShredNote</p>
+          <p>© {new Date().getFullYear()} ShredOnce</p>
           <p className="max-w-prose">
-            ShredNote reduces how long a secret is exposed. No tool can make sharing a secret risk
+            ShredOnce reduces how long a secret is exposed. No tool can make sharing a secret risk
             free.
           </p>
         </div>

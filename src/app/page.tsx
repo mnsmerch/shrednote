@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { site, siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'ShredNote | Send Private Self Destructing Notes',
+  title: 'ShredOnce | Send Private Self Destructing Notes',
   description: site.description,
   alternates: { canonical: '/' },
 };
@@ -70,7 +70,7 @@ export default function HomePage() {
               '@type': 'WebSite',
               '@id': `${siteUrl}/#website`,
               url: siteUrl,
-              name: 'ShredNote',
+              name: 'ShredOnce',
               description: site.description,
               inLanguage: 'en',
               publisher: { '@id': `${siteUrl}/#organization` },
@@ -78,14 +78,14 @@ export default function HomePage() {
             {
               '@type': 'Organization',
               '@id': `${siteUrl}/#organization`,
-              name: 'ShredNote',
+              name: 'ShredOnce',
               url: siteUrl,
               logo: `${siteUrl}/icon.svg`,
             },
             {
               '@type': 'WebApplication',
               '@id': `${siteUrl}/#app`,
-              name: 'ShredNote',
+              name: 'ShredOnce',
               url: siteUrl,
               applicationCategory: 'SecurityApplication',
               operatingSystem: 'Any modern web browser',
@@ -189,7 +189,7 @@ export default function HomePage() {
 
           <div className="border-t border-line bg-warning-soft px-7 py-6 sm:px-10">
             <h3 className="text-[0.9375rem] font-semibold text-warning">
-              ShredNote is not a password manager.
+              ShredOnce is not a password manager.
             </h3>
             <p className="mt-1.5 max-w-[70ch] text-[0.9375rem] leading-relaxed text-warning">
               Use it to hand a secret over once. For credentials you keep using, store them in a

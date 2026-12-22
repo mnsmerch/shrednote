@@ -36,7 +36,7 @@ export default function proxy(request: NextRequest) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "font-src 'self'",
-    // No third-party endpoints: ShredNote talks to nothing but itself.
+    // No third-party endpoints: ShredOnce talks to nothing but itself.
     "connect-src 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",

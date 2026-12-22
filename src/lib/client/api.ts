@@ -1,5 +1,5 @@
 /**
- * Browser -> ShredNote API client.
+ * Browser -> ShredOnce API client.
  *
  * SECURITY: every request body sent from here is assembled from the encrypted
  * payload only. The URL fragment (the decryption key) is never read into a
@@ -34,7 +34,7 @@ export class ApiError extends Error {
 }
 
 const NETWORK_MESSAGE =
-  'We could not reach ShredNote. Check your connection and try again.';
+  'We could not reach ShredOnce. Check your connection and try again.';
 
 async function request<T>(input: string, init: RequestInit): Promise<T> {
   let response: Response;

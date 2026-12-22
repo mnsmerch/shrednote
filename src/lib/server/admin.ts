@@ -19,7 +19,7 @@ import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypt
 
 import { adminPasswordHash, isProduction, serverSecret } from './env';
 
-export const ADMIN_COOKIE = 'shrednote_admin';
+export const ADMIN_COOKIE = 'shredonce_admin';
 /** Sessions are short by design; the dashboard is not a place to linger. */
 export const ADMIN_SESSION_SECONDS = 60 * 60 * 8;
 

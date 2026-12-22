@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /*
- * ShredNote design tokens.
+ * ShredOnce design tokens.
  *
  * Semantic variables are declared as plain CSS custom properties so they can
  * be swapped wholesale by a media query, then mapped into Tailwind's theme so

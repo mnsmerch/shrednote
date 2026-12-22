@@ -39,7 +39,7 @@ test.describe('layout', () => {
     await expect(textarea).toBeInViewport();
 
     const viewport = page.viewportSize()!;
-    const button = page.getByRole('button', { name: 'Create ShredNote' });
+    const button = page.getByRole('button', { name: 'Create secure note' });
     const box = (await button.boundingBox())!;
     // The primary action should be within one short scroll.
     expect(box.y).toBeLessThan(viewport.height * 1.6);
@@ -57,8 +57,8 @@ test.describe('layout', () => {
     const message = `token-${'a'.repeat(300)}`;
     await page.goto('/');
     await page.getByPlaceholder('Type your private message here...').fill(message);
-    await page.getByRole('button', { name: 'Create ShredNote' }).click();
-    const link = await page.locator('#shrednote-link').inputValue();
+    await page.getByRole('button', { name: 'Create secure note' }).click();
+    const link = await page.locator('#shredonce-link').inputValue();
 
     const recipient = await context.newPage();
     await recipient.goto(link);
@@ -84,7 +84,7 @@ test.describe('accessibility', () => {
     await page.keyboard.type('typed with the keyboard');
     await page.keyboard.press('Control+Enter');
 
-    await expect(page.getByRole('heading', { name: 'Your ShredNote is ready.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Your note is ready.' })).toBeVisible();
   });
 
   test('the skip link is the first focus stop and jumps to the main content', async ({
@@ -130,8 +130,8 @@ test.describe('accessibility', () => {
     await page.getByPlaceholder('Type your private message here...').fill('secret');
     await page.getByRole('button', { name: 'More options' }).click();
     await page.getByLabel('Password (optional)').fill('the-password');
-    await page.getByRole('button', { name: 'Create ShredNote' }).click();
-    const link = await page.locator('#shrednote-link').inputValue();
+    await page.getByRole('button', { name: 'Create secure note' }).click();
+    const link = await page.locator('#shredonce-link').inputValue();
 
     const recipient = await context.newPage();
     await recipient.goto(link);
@@ -152,7 +152,7 @@ test.describe('SEO surfaces', () => {
   }) => {
     await page.goto('/');
 
-    await expect(page).toHaveTitle('ShredNote | Send Private Self Destructing Notes');
+    await expect(page).toHaveTitle('ShredOnce | Send Private Self Destructing Notes');
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       'content',
       /encrypted links that disappear after they're opened/i,

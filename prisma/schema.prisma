@@ -1,4 +1,4 @@
-// ShredNote database schema.
+// ShredOnce database schema.
 //
 // SECURITY INVARIANT: this schema is deliberately incapable of holding a
 // readable note. The server only ever receives ciphertext produced by the

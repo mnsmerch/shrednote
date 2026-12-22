@@ -6,7 +6,7 @@ test.describe('admin dashboard', () => {
   test('is unreachable without the password', async ({ page }) => {
     await page.goto('/admin');
 
-    await expect(page.getByRole('heading', { name: 'ShredNote admin' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'ShredOnce admin' })).toBeVisible();
     await expect(page.getByLabel('Admin password')).toBeVisible();
     // No metrics rendered before authentication.
     await expect(page.getByText('Notes created')).toHaveCount(0);
@@ -37,8 +37,8 @@ test.describe('admin dashboard', () => {
     await page.getByPlaceholder('Type your private message here...').fill(secret);
     await page.getByRole('button', { name: 'More options' }).click();
     await page.getByLabel('Reference label (optional)').fill('a private label');
-    await page.getByRole('button', { name: 'Create ShredNote' }).click();
-    await expect(page.locator('#shrednote-link')).toBeVisible();
+    await page.getByRole('button', { name: 'Create secure note' }).click();
+    await expect(page.locator('#shredonce-link')).toBeVisible();
 
     const admin = await context.newPage();
     await admin.goto('/admin');

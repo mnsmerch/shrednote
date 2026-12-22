@@ -12,7 +12,7 @@ function normalize(url: string): string {
 export const siteUrl = normalize(process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_URL);
 
 export const site = {
-  name: 'ShredNote',
+  name: 'ShredOnce',
   url: siteUrl,
   tagline: 'Send it. Read it. Shred it.',
   description:

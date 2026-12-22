@@ -145,7 +145,7 @@ export function AdminDashboard({ initial }: { initial: AdminOverview }) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-[1.5rem] font-semibold tracking-[-0.025em] text-ink">
-            ShredNote admin
+            ShredOnce admin
           </h1>
           <p className="mt-1 text-[0.875rem] text-muted">
             Aggregate metrics only. Note contents, keys and passwords are not accessible from here

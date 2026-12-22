@@ -1,5 +1,5 @@
 /**
- * The ShredNote mark: a sheet of paper whose lower edge has been cut into
+ * The ShredOnce mark: a sheet of paper whose lower edge has been cut into
  * strips. It reads as "note" at a glance and "shredded" on a second look,
  * which is the whole product in one shape.
  */

@@ -31,7 +31,7 @@ type Phase =
   | 'unsupported';
 
 /**
- * The recipient side of ShredNote.
+ * The recipient side of ShredOnce.
  *
  * This component is rendered client-side only (see the `ssr: false` import in
  * page.tsx). The note page has no server-rendered content by design: nothing
@@ -188,7 +188,7 @@ export function NoteReader({ id }: { id: string }) {
           setError(
             cause instanceof ApiError
               ? cause.message
-              : 'We could not reach ShredNote. Check your connection and reload.',
+              : 'We could not reach ShredOnce. Check your connection and reload.',
           );
         }
         setPhase('gone');
@@ -222,7 +222,7 @@ export function NoteReader({ id }: { id: string }) {
   if (phase === 'destroyed') {
     return (
       <GonePanel
-        title="This ShredNote was destroyed."
+        title="This note was destroyed."
         detail="Too many incorrect passwords were entered, so the note deleted itself. Ask the sender for a new one."
       />
     );
@@ -231,7 +231,7 @@ export function NoteReader({ id }: { id: string }) {
   if (phase === 'unsupported') {
     return (
       <div className="sn-card p-8 sm:p-10">
-        <Alert tone="danger" title="This browser cannot open ShredNotes">
+        <Alert tone="danger" title="This browser cannot open secure notes">
           Decryption needs the Web Crypto API, which this browser does not provide. Try an up-to-date
           browser, and make sure the address starts with https://.
         </Alert>
@@ -250,7 +250,7 @@ export function NoteReader({ id }: { id: string }) {
             'This link is missing the part after the # symbol, which holds the decryption key. It was probably shortened or cut off when it was copied.'}
         </Alert>
         <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">
-          Ask the sender to send the full link, or to create a new note. A ShredNote link only works
+          Ask the sender to send the full link, or to create a new note. A ShredOnce link only works
           in one piece — everything after the <code className="font-mono">#</code> matters.
         </p>
       </div>
@@ -284,7 +284,7 @@ export function NoteReader({ id }: { id: string }) {
         </span>
 
         <h1 className="mt-5 text-[1.625rem] font-semibold tracking-[-0.025em] text-ink sm:text-[2rem]">
-          You&rsquo;ve received a ShredNote.
+          You&rsquo;ve received a secure note.
         </h1>
         <p className="mt-3 max-w-[48ch] text-[1.0625rem] leading-relaxed text-muted">
           This private message will be permanently destroyed after you view it.
@@ -370,7 +370,7 @@ export function NoteReader({ id }: { id: string }) {
       <div className="border-t border-line bg-warning-soft px-7 py-5 sm:px-10">
         <p className="text-[0.875rem] leading-relaxed text-warning">
           <strong className="font-semibold">You can only do this once.</strong> The moment you open
-          it, the message is deleted from ShredNote. Copy anything you need before closing this
+          it, the message is deleted from ShredOnce. Copy anything you need before closing this
           page.
         </p>
       </div>

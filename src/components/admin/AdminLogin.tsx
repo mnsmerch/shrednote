@@ -53,7 +53,7 @@ export function AdminLogin({ configured }: { configured: boolean }) {
 
   return (
     <div className="mx-auto max-w-sm">
-      <h1 className="text-[1.5rem] font-semibold tracking-[-0.025em] text-ink">ShredNote admin</h1>
+      <h1 className="text-[1.5rem] font-semibold tracking-[-0.025em] text-ink">ShredOnce admin</h1>
       <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
         Aggregate operational metrics. No note contents are accessible from here.
       </p>

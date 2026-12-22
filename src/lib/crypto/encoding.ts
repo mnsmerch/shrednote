@@ -1,5 +1,5 @@
 /**
- * Binary <-> text helpers used by the ShredNote crypto layer.
+ * Binary <-> text helpers used by the ShredOnce crypto layer.
  *
  * base64url (RFC 4648 §5) is used everywhere because the values travel in URL
  * fragments and JSON bodies; the standard alphabet's `+`, `/` and `=` would

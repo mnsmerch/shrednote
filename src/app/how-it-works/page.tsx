@@ -7,9 +7,9 @@ import { ButtonLink } from '@/components/ui/Button';
 import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'How ShredNote works',
+  title: 'How ShredOnce works',
   description:
-    'A step-by-step explanation of how ShredNote encrypts your message in the browser, why the encryption key never reaches our servers, and what happens when a note is read.',
+    'A step-by-step explanation of how ShredOnce encrypts your message in the browser, why the encryption key never reaches our servers, and what happens when a note is read.',
   alternates: { canonical: '/how-it-works' },
 };
 
@@ -20,10 +20,10 @@ const STEPS = [
   },
   {
     title: 'Your browser encrypts it',
-    body: 'ShredNote generates a random 256-bit key using your browser’s built-in Web Crypto API and encrypts the message with AES-256-GCM. GCM also authenticates the ciphertext, so any later tampering is detected rather than silently decrypted into something else.',
+    body: 'ShredOnce generates a random 256-bit key using your browser’s built-in Web Crypto API and encrypts the message with AES-256-GCM. GCM also authenticates the ciphertext, so any later tampering is detected rather than silently decrypted into something else.',
   },
   {
-    title: 'ShredNote creates a private link',
+    title: 'ShredOnce creates a private link',
     body: 'Only the encrypted result is uploaded. The server stores it under a random 22-character identifier and returns that identifier. Your browser then builds the link and appends the key after a # symbol.',
   },
   {
@@ -43,7 +43,7 @@ export default function HowItWorksPage() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'HowTo',
-          name: 'How to send a self-destructing note with ShredNote',
+          name: 'How to send a self-destructing note with ShredOnce',
           description:
             'Write a private message, let your browser encrypt it, share the one-time link, and have it destroy itself once it is read.',
           totalTime: 'PT1M',
@@ -60,7 +60,7 @@ export default function HowItWorksPage() {
       <PageShell
         eyebrow="How it works"
         title="Five steps, and then it&rsquo;s gone."
-        lead="ShredNote is deliberately small. Here is everything that happens between typing a message and it ceasing to exist."
+        lead="ShredOnce is deliberately small. Here is everything that happens between typing a message and it ceasing to exist."
       >
         <ol className="!mt-2 !list-none !pl-0">
           {STEPS.map((step, index) => (
@@ -78,10 +78,10 @@ export default function HowItWorksPage() {
 
         <h2>The part after the # symbol</h2>
         <p>
-          A ShredNote link looks like this:
+          A ShredOnce link looks like this:
         </p>
         <p className="rounded-xl bg-surface-inset p-4 font-mono !text-[0.875rem] break-all">
-          https://shrednote.com/n/<span className="text-accent">Yb3kQ1r8hTn2wVxA0cLmZq</span>
+          https://shredonce.com/n/<span className="text-accent">Yb3kQ1r8hTn2wVxA0cLmZq</span>
           <span className="text-warning">#1.pV7s2Nn4kX0aQdR9tLcE8yUmB6gJfH3wZ1oS5iT2rKq</span>
         </p>
         <p>
@@ -126,9 +126,9 @@ export default function HowItWorksPage() {
         </ul>
         <p>We cannot see the message, the key, the password, or who the recipient is.</p>
 
-        <h2>What ShredNote cannot protect you from</h2>
+        <h2>What ShredOnce cannot protect you from</h2>
         <p>
-          We would rather be useful than reassuring, so: ShredNote shortens how long a secret is
+          We would rather be useful than reassuring, so: ShredOnce shortens how long a secret is
           exposed. It does not make sharing a secret safe.
         </p>
         <ul>
@@ -153,7 +153,7 @@ export default function HowItWorksPage() {
 
         <div className="mt-12 flex flex-wrap gap-3">
           <ButtonLink href="/" size="lg">
-            Create a ShredNote
+            Create a secure note
           </ButtonLink>
           <Link
             href="/privacy"

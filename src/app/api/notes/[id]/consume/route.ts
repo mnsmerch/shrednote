@@ -30,7 +30,7 @@ export const dynamic = 'force-dynamic';
 const MAX_BODY_BYTES = 2_048;
 
 const GONE = () =>
-  apiError('note_gone', 404, 'This ShredNote is gone. It may have already been opened or expired.');
+  apiError('note_gone', 404, 'This note is gone. It may have already been opened or expired.');
 
 export async function POST(
   request: Request,

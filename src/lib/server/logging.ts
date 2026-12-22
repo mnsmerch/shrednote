@@ -1,7 +1,7 @@
 /**
  * Structured, privacy-preserving logging.
  *
- * SECURITY: ShredNote must never write note contents, encryption keys, URL
+ * SECURITY: ShredOnce must never write note contents, encryption keys, URL
  * fragments or passwords to any log. Rather than relying on every call site to
  * remember that, this module accepts only a fixed set of scalar fields and
  * drops anything else. Calling code physically cannot log a note body through

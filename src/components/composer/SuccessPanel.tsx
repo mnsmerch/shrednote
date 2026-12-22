@@ -46,7 +46,7 @@ export function SuccessPanel({
         </span>
         <div>
           <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
-            Your ShredNote is ready.
+            Your note is ready.
           </h2>
           <p className="mt-0.5 text-[0.9375rem] text-muted">
             Send this link to the person you trust.
@@ -56,13 +56,13 @@ export function SuccessPanel({
 
       <div className="mt-6">
         <label
-          htmlFor="shrednote-link"
+          htmlFor="shredonce-link"
           className="block text-[0.8125rem] font-semibold tracking-wide text-muted uppercase"
         >
           Your one-time link
         </label>
         <input
-          id="shrednote-link"
+          id="shredonce-link"
           readOnly
           value={link}
           onFocus={(event) => event.currentTarget.select()}

@@ -129,9 +129,9 @@ export function Composer() {
     return (
       <div className="sn-card p-6 sm:p-8">
         <Alert tone="danger" title="This browser cannot encrypt notes">
-          ShredNote needs the Web Crypto API, which your browser does not provide (this usually
+          ShredOnce needs the Web Crypto API, which your browser does not provide (this usually
           means a very old browser, or a page served over plain HTTP). Please update your browser or
-          open ShredNote over HTTPS.
+          open ShredOnce over HTTPS.
         </Alert>
       </div>
     );
@@ -214,7 +214,7 @@ export function Composer() {
               Encrypting…
             </>
           ) : (
-            'Create ShredNote'
+            'Create secure note'
           )}
         </Button>
 

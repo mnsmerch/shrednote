@@ -17,7 +17,7 @@ import { isCryptoSupported } from '@/lib/crypto/core';
 /** Support cannot change during the life of the page, so nothing subscribes. */
 const noSubscription = () => () => undefined;
 
-/** True when the browser provides the Web Crypto APIs ShredNote needs. */
+/** True when the browser provides the Web Crypto APIs ShredOnce needs. */
 export function useCryptoSupport(): boolean {
   // Optimistic on the server: assume support and let the client correct it,
   // so a supported browser never flashes an error state.

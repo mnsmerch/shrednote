@@ -9,8 +9,8 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'ShredNote | Send Private Self Destructing Notes',
-    template: '%s | ShredNote',
+    default: 'ShredOnce | Send Private Self Destructing Notes',
+    template: '%s | ShredOnce',
   },
   description: site.description,
   applicationName: site.name,
@@ -18,14 +18,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: site.name,
-    title: 'ShredNote | Send Private Self Destructing Notes',
+    title: 'ShredOnce | Send Private Self Destructing Notes',
     description: site.description,
     url: siteUrl,
     locale: 'en_US',
   },
   twitter: {
     card: 'summary',
-    title: 'ShredNote | Send Private Self Destructing Notes',
+    title: 'ShredOnce | Send Private Self Destructing Notes',
     description: site.description,
   },
   robots: {
@@ -58,13 +58,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <SiteHeader />
         {/*
-          ShredNote cannot work without JavaScript, because the encryption is
+          ShredOnce cannot work without JavaScript, because the encryption is
           the JavaScript. Say so plainly instead of showing a dead interface.
         */}
         <noscript>
           <div className="mx-auto max-w-3xl px-5 pt-6 sm:px-6">
             <p className="rounded-xl bg-warning-soft px-4 py-3 text-[0.9375rem] leading-relaxed text-warning">
-              <strong className="font-semibold">JavaScript is required.</strong> ShredNote encrypts
+              <strong className="font-semibold">JavaScript is required.</strong> ShredOnce encrypts
               and decrypts notes in your browser, so there is nothing for the server to do on its
               own. Enable JavaScript for this site to create or open a note.
             </p>
